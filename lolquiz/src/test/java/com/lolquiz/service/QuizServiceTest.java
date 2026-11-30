@@ -4,8 +4,6 @@ import com.lolquiz.model.AnswerResult;
 import com.lolquiz.model.Question;
 import com.lolquiz.model.QuizSession;
 
-import jdk.jfr.Timestamp;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
