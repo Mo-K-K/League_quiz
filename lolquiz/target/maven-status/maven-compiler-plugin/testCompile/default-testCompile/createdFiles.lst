@@ -1,1 +1,3 @@
+com\lolquiz\controller\QuizControllerTest.class
 com\lolquiz\service\QuizServiceTest.class
+com\lolquiz\controller\QuizControllerTest$SubmitAnswerPayload.class

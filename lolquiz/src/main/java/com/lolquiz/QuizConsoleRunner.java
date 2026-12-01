@@ -30,7 +30,7 @@ public class QuizConsoleRunner {
     QuizService quizService = new QuizService(questionBank);
 
     // 4. Play a quick round in the terminal
-    QuizSession session = quizService.startSession("ALL", 5);
+    QuizSession session = quizService.startSession("ALL", 10);
     try (Scanner scanner = new Scanner(System.in)) {
       while (!session.isCompleted()) {
         Question current = session.getCurrentQuestion();
