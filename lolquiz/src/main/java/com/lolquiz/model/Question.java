@@ -1,23 +1,28 @@
 package com.lolquiz.model;
 
-import java.util.List;
-
 public record Question(
     String id,
-    String category,
-    String prompt,
-    List<String> options,
-    String correctAnswer) {
+    String category, // "ITEM" or "ABILITY"
+    String prompt, // Cleaned item or ability description
+    String primaryAnswer, // Item name (for ITEM) or Champion name (for ABILITY)
+    String bonusAnswer, // "PASSIVE", "Q", "W", "E", or "R" (null for ITEM)
+    int basePoints,
+    int bonusPoints) {
   public Question {
     if (id == null || id.isBlank()) {
       throw new IllegalArgumentException("Question id must not be blank");
     }
-    if (options == null || options.size() < 2) {
-      throw new IllegalArgumentException("Question must have more than one option");
+    if (prompt == null || prompt.isBlank()) {
+      throw new IllegalArgumentException("Question prompt must not be blank");
     }
-    if (!options.contains(correctAnswer)) {
-      throw new IllegalArgumentException("Correct answer must be one of the options");
+    if (primaryAnswer == null || primaryAnswer.isBlank()) {
+      throw new IllegalArgumentException("Primary answer must not be blank");
     }
-    options = List.copyOf(options);
+    if (basePoints <= 0) {
+      throw new IllegalArgumentException("Base points must be positive");
+    }
+    if (bonusPoints < 0) {
+      throw new IllegalArgumentException("Bonus points cannot be negative");
+    }
   }
 }

@@ -61,8 +61,12 @@ public class QuizService {
     return session;
   }
 
-  public AnswerResult submitAnswer(String sessionId, String questionId, String selectedAnswer) {
+  public AnswerResult submitAnswer(
+      String sessionId,
+      String questionId,
+      String typedPrimary,
+      String typedBonusSlot) {
     QuizSession session = getSession(sessionId);
-    return session.submitAnswer(questionId, selectedAnswer);
+    return session.submitAnswer(questionId, typedPrimary, typedBonusSlot);
   }
 }
