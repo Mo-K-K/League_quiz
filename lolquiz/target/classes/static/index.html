@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LoL Trivia Quiz</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="top-bar">
+      <div>
+        <h1>Lyall League Trainer</h1>
+        <p class="subtitle">Identify champions, items, and ability slots</p>
+      </div>
+      <div id="hud" class="hud hidden">
+        <span id="hud-progress">Question 0 / 0</span>
+        <span id="hud-score" class="score-pill">Score: 0</span>
+      </div>
+    </header>
+
+    <!-- Setup View -->
+    <section id="setup-view" class="card">
+      <h2>Start a Quiz</h2>
+      <form id="start-form" class="form-grid">
+        <label class="field">
+          <span>Category</span>
+          <select id="category-select" name="category">
+            <option value="ALL" selected>All (Abilities &amp; Items)</option>
+            <option value="ABILITY">Champion Abilities</option>
+            <option value="ITEM">Items</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Number of Questions</span>
+          <select id="count-select" name="count">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </label>
+
+        <button type="submit" id="start-btn" class="btn primary">Start Quiz</button>
+      </form>
+      <p id="setup-error" class="error-text hidden" role="alert"></p>
+    </section>
+
+    <!-- Active Question View -->
+    <section id="quiz-view" class="card hidden">
+      <div class="meta-row">
+        <span id="question-category" class="badge">ABILITY</span>
+        <span id="question-points" class="points-hint">+10 pts (+5 bonus)</span>
+      </div>
+
+      <p id="question-prompt" class="prompt"></p>
+
+      <form id="answer-form" class="answer-form">
+        <label class="field">
+          <span id="primary-label">Champion or Item Name</span>
+          <input
+            type="text"
+            id="primary-input"
+            name="primaryAnswer"
+            placeholder="Type your answer (case &amp; punctuation don't matter)..."
+            autocomplete="off"
+            required
+          />
+        </label>
+
+        <div id="bonus-group" class="field hidden">
+          <label for="bonus-select">Ability Slot (Bonus)</label>
+          <select id="bonus-select" name="bonusSlot">
+            <option value="">-- Skip Bonus --</option>
+            <option value="PASSIVE">PASSIVE</option>
+            <option value="Q">Q</option>
+            <option value="W">W</option>
+            <option value="E">E</option>
+            <option value="R">R</option>
+          </select>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="submit-btn" class="btn primary">Submit Answer</button>
+          <button type="button" id="restart-from-quiz-btn" class="btn ghost">Quit to Setup</button>
+        </div>
+      </form>
+
+      <!-- Per-Question Feedback Banner -->
+      <div id="feedback-box" class="feedback hidden" aria-live="polite">
+        <div id="feedback-headline" class="feedback-headline"></div>
+        <p id="feedback-details" class="feedback-details"></p>
+        <button type="button" id="next-btn" class="btn primary">Next Question</button>
+      </div>
+
+      <p id="quiz-error" class="error-text hidden" role="alert"></p>
+    </section>
+
+    <!-- Summary View -->
+    <section id="summary-view" class="card hidden">
+      <h2>Round Complete</h2>
+      <p id="summary-score" class="summary-score"></p>
+      <p id="summary-breakdown" class="subtitle"></p>
+      <button type="button" id="play-again-btn" class="btn primary">Play Again</button>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
